@@ -92,15 +92,15 @@
 		};
 
 		NAtask.setTask({
-			text: 'На координатной плоскости изображены векторы ' + ['$\\overrightarrow{' + letter[0] + '}$',
-					'$\\overrightarrow{' + letter[1] + '}$',
+			text: 'На координатной плоскости изображены векторы ' + ['$\\vec{' + letter[0] + '}$',
+					'$\\vec{' + letter[1] + '}$',
 				].shuffle().joinWithConjunction() +
 				'. Найдите длину вектора $' + resultExpr + '$.',
 			answers: answ,
 			analys: '$' + resultExpr + '=(' + finalyVector[0].ts() + ' ;' + finalyVector[1].ts() + ')$',
 			author: 'Суматохина Александра',
 		});
-		NAtask.modifiers.multiplyAnswerBySqrt(13);
+		NAtask.modifiers.multiplyAnswerBySqrt(13, {useMultiples: true});
 		NAtask.modifiers.addCanvasIllustration({
 			width: 400,
 			height: 400,
