@@ -14,10 +14,13 @@
 		let key = '323078';
 		let preference = ['YMoreZero', 'YLessZero'];
 		let rand = getSelectedPreferenceFromList(key, preference);
+		let preferenceRay = ['zeroOutsideVertex', 'zeroCloserToOrigin'];
+		let inward = getSelectedPreferenceFromList(key, preferenceRay) === 1;
 
-		let X = sl(2, 8).pm();
+		let X = sl(2, inward ? 6 : 8).pm();
+		let direction = inward ? -X : X;
 		let Y = sl(2, 7)*[1, -1][rand];
-		let k = sl(1, 10, 0.1) * ((X * Y > 0) ? -1 : 1);
+		let k = sl(1, 10, 0.1) * ((X * Y > 0) ? -1 : 1) * (inward ? -1 : 1);
 		let b = Y - k * X;
 
 		genAssert((b / k).isZ());
@@ -28,19 +31,23 @@
 			minY = -9.5,
 			maxY = 7.5;
 
-		genAssert((b / k).abs() < maxX.round());
-		genAssert(b.abs() < maxX.round());
+		if (inward) {
+			genAssert((-b / k).abs() < X.abs());
+		} else {
+			genAssert((b / k).abs() < maxX.round());
+			genAssert(b.abs() < maxX.round());
+		}
 
-		let ends = (X > 0) ? [-b / k, slKrome(0, minX.ceil(), X - 2)] : [-b / k, slKrome(0, X + 2, maxX.floor())];
+		let ends = (direction > 0) ? [-b / k, slKrome(0, minX.ceil(), X - 2)] : [-b / k, slKrome(0, X + 2, maxX.floor())];
 		let leftEnd = ends.minE();
 		let rightEnd = ends.maxE();
 
-		let subMinX = (X > 0) ? X : minX;
-		let subMaxX = (X < 0) ? X : maxX;
-		let subMinXC = (X < 0) ? X : minX;
-		let subMaxXC = (X > 0) ? X : maxX;
+		let subMinX = (direction > 0) ? X : minX;
+		let subMaxX = (direction < 0) ? X : maxX;
+		let subMinXC = (direction < 0) ? X : minX;
+		let subMaxXC = (direction > 0) ? X : maxX;
 
-		let answ = 0.5 * Y * ((rightEnd - leftEnd).abs() + (X - (X > 0 ? leftEnd : rightEnd)).abs());
+		let answ = 0.5 * Y * ((rightEnd - leftEnd).abs() + (X - (direction > 0 ? leftEnd : rightEnd)).abs());
 
 		let paint1 = function (ctx) {
 			let h = 400;
@@ -77,7 +84,7 @@
 				scale: scale,
 				point: [0, -Y],
 				label: Y.toString(),
-				stepY: (X > 0) ? 15 : -10,
+				stepY: (direction > 0) ? 15 : -10,
 				type: 'vertical',
 			});
 			ctx.drawMarkWithLabel({
@@ -106,7 +113,7 @@
 			ctx.lineWidth = 0.12;
 			ctx.strokeStyle = om.primaryBrandColors.iz();
 			ctx.drawLine(X, 0, X, Y);
-			if (X > 0) {
+			if (direction > 0) {
 				ctx.drawLine(leftEnd, 0, leftEnd, Y);
 			} else {
 				ctx.drawLine(rightEnd, 0, rightEnd, Y);
@@ -118,7 +125,7 @@
 				')$, где $F(x)$ — одна из первообразных функции $f(x)$.',
 			answers: answ,
 			authors: 'Суматохина Александра',
-			preference: preference,
+			preference: [preference, preferenceRay],
 		});
 		NAtask.modifiers.addCanvasIllustration({
 			width: 400,
