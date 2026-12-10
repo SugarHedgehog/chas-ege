@@ -32,7 +32,7 @@
 			answers: answ,
 			analys: '$' +resultExpr + '=(' + finalyVector.join('; ') + ')$',
 		});
-		NAtask.modifiers.multiplyAnswerBySqrt(13);
+		NAtask.modifiers.multiplyAnswerBySqrt(13, {useMultiples: true});
 	}, 1000);
 })();
 
