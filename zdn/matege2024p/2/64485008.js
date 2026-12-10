@@ -100,7 +100,7 @@
 			analys: '$' + resultExpr + '=(' + finalyVector[0].ts() + ' ;' + finalyVector[1].ts() + ')$',
 			author: 'Суматохина Александра',
 		});
-		NAtask.modifiers.multiplyAnswerBySqrt(13);
+		NAtask.modifiers.multiplyAnswerBySqrt(13, {useMultiples: true});
 		NAtask.modifiers.addCanvasIllustration({
 			width: 400,
 			height: 400,
