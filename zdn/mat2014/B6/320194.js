@@ -8,7 +8,7 @@
 (function() {
 	'use strict';
 	NAinfo.requireApiVersion(0, 0);
-	var tourists = om.rusbukv.filter(letter => !['Ъ', 'Ь', 'Ы'].includes(letter)).iz();
+	var tourists = om.rusbukv.iz();
 
 	do {
 		var reis = sluchch(3, 7);

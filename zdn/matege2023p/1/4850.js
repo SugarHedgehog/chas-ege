@@ -25,8 +25,7 @@
 		genAssert(par.heightDAB.pe.x + 5 < par.pointB.x, 'Высота из вершины D к стороне AB выходит за пределы фигуры');
 		genAssert(par.heightDBC.pe.x > par.pointB.x, 'Высота из вершины D к стороне BC выходит за пределы фигуры');
 
-		// В условии дана высота к BC, а найти требуется высоту к AB.
-		let height = [par.lengthHeightDBC, par.lengthHeightDAB];
+		let height = [par.lengthHeightDAB, par.lengthHeightDBC];
 		height.forEach((h) => genAssert(h.isAlmostInteger(), 'Высоты не целые'));
 
 		par.addVertexToConnectionMatrix([par.heightDAB.pe, par.heightDBC.pe], 'E');
@@ -57,9 +56,9 @@
 		NAtask.setTask({
 			text: 'Стороны параллелограмма равны $' + [par.lengthAB, par.lengthBC].shuffleJoin('$ и $') + '$. Высота, ' +
 				'опущенная на ' + ['большую', 'меньшую'][rand] + ' из этих сторон, ' +
-				'равна $' + height[0] + '$. Найдите высоту, опущенную на ' + ['меньшую', 'большую'][rand] +
+				'равна $' + height[rand] + '$. Найдите высоту, опущенную на ' + ['меньшую', 'большую'][rand] +
 				' сторону параллелограмма.',
-			answers: height[1],
+			answers: height[1 - rand],
 			authors: ['Александра Суматохина'],
 		});
 		NAtask.modifiers.allDecimalsToStandard(true);
