@@ -38,15 +38,15 @@
 				}
 			},
 			minimumDifferenceBetweenExtremes: 1,
-			numberOfRoots: {min:0, max:0},
-			numberOfExtremes: {min: 0, max:10},
+			numberOfRoots: {min:0, max:0}, 
+			numberOfExtremes: {min: 0, max:10}, 
 			extremumsIsInteger: {
 				int: 'yes',
 				tolerance: 0.1
 			},
 			preference: [preference1, preference2],
 		});
-	}, 200000);
+	}, 10000);
 })();
 //500248
 //Демонстрационный вариант ФИПИ
