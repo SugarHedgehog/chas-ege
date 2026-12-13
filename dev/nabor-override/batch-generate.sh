@@ -59,3 +59,4 @@ echo "Готово!"
 echo "  Успешно: $success"
 echo "  Ошибок:  $failed"
 echo "  Файлы:   nabor/nabor-override-${START}.js ... nabor/nabor-override-${END}.js"
+[ "$failed" -eq 0 ]

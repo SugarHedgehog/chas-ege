@@ -1701,8 +1701,8 @@ chas2.task = {
 		o.epsilon = (o.epsilon || 1/1024/1024);
 		o.primaryStep = (o.primaryStep || 0.01);
 		o.secondaryStep = (o.secondaryStep || o.primaryStep.sqr());
-		o.forbiddenAnswers = o.forbiddenAnswers || [];
-		o.forbidOpenEnds = o.forbidOpenEnds || chas2.task.setMinimaxFunctionTask.forbidOpenEnds;
+		o.forbiddenAnswers = (o.forbiddenAnswers || []);
+		o.forbidOpenEnds = (o.forbidOpenEnds || chas2.task.setMinimaxFunctionTask.forbidOpenEnds);
 
 		genAssert((lEnd - rEnd).abs() > o.primaryStep, "Отрезок очень мал. Необходимо уменьшить primaryStep");
 
