@@ -1,9 +1,10 @@
+sluchch.forceIntegers = true;
 (function () {
 	retryWhileError(function () {
 		NAinfo.requireApiVersion(0, 2);
 
 		function f(x) {
-			return math.log(x, a) + b;
+			return Math.log(x) / Math.log(a) + b;
 		}
 
 		let key = '509009';
@@ -15,35 +16,40 @@
 		let randB = getSelectedPreferenceFromList(key, preference2);
 		let randA = getSelectedPreferenceFromList(key, preference3);
 
-		let a = [sl(2, 8), [0.25, 0.2, 0.125].iz()][randA];
-		let b = [sluchch(1, 7).pm(), 0][randB];
-		let exponent = sluchch(1, 5);
-		if (randA)
-			exponent = -exponent;
-		let x = a ** exponent;
-		let y = exponent + b;
-		let graphMaxX = 8.5;
 
-		genAssert(x < 1000);
-		genAssertZ1000(x);
-		x = Math.round(x * 1000) / 1000;
-		genAssert(x > graphMaxX, 'Аргумент должен находиться за пределами изображённого участка графика');
-		if (!randA)
-			genAssert(Math.abs(y) > [6, 2][randB]);
+		let a = [sl(2, 10), [0.01, 0.25, 0.2, 0.125].iz()][randA];
+		let b = [sluchch(1, 7).pm(), 0][randB];
+		let chisl = Math.pow(a, sluchch(1, 5));
+
+		if (randA) {
+			genAssertZ1000(chisl);
+			genAssert(Math.abs(f(chisl)) >= 2);
+		} else {
+			genAssert(Math.abs(chisl) > 6);
+			genAssert(Math.abs(f(chisl)) > [6, 2][randB]);
+			genAssert(chisl < 1000);
+		}
 
 		let points = intPoints(f, {
-			minX: 1,
-			maxX: 9,
+			minX: -8,
+			maxX: 8,
 			minY: -8,
 			maxY: 8
 		});
+
 		genAssert(points.length >= 2, 'Недостаточно точек');
 
-		let find = randFind ? `значение $x$, при котором $f(x)=${y}$` : `$f(${x})$`;
-		let answ = randFind ? x : y;
-		let w = 400, h = 400;
-		let scale = 20;
+		let find, answ;
+		if (!randFind) {
+			answ = f(chisl).ts(1);
+			find = `$f(${chisl.ts()})$`;
+		} else {
+			answ = chisl;
+			find = `значение $x$, при котором $f(x)=${(f(chisl)).ts()}$`;
+		}
 		let paint1 = function (ct) {
+			let h = 400;
+			let w = 400;
 			//Оси координат
 			ct.drawCoordinatePlane(w, h, {
 				hor: 1,
@@ -52,14 +58,14 @@
 				x1: '1',
 				y1: '1',
 				sh1: 13,
-			}, scale);
+			}, 20);
 			//график
-			ct.scale(scale, -scale);
+			ct.scale(20, -20);
 			ct.lineWidth = 0.1;
 
 			graph9AdrawFunction(ct, f, {
 				minX: 0,
-				maxX: graphMaxX,
+				maxX: 8.5,
 				minY: -8.8,
 				maxY: 8.5,
 				step: 0.05
@@ -68,18 +74,17 @@
 			graph9AmarkCircles(ct, points, 2, 0.15);
 		};
 		NAtask.setTask({
-			text: `На рисунке изображён график функции $f(x)=${`b+`.esli(!randB)}\\log_{a}{x}$. Найдите ${find}. `,
+			text: `На рисунке изображён график функции $f(x)=${`b+`.esli(!randB)}\\log{_a}{x}$. Найдите ${find}. `,
 			answers: answ,
-			analys: `$f(x)=${(b + '+').esli(b)}\\log_{${a}}{x}$`,
+			analys: `$f(x)=${(b+'+').esli(b)}\\log{_{${a}}} {x}$`,
 			preference: [preference1, preference2, preference3],
 		});
 		NAtask.modifiers.allDecimalsToStandard(true);
 		NAtask.modifiers.addCanvasIllustration({
-			width: w,
-			height: h,
+			width: 400,
+			height: 400,
 			paint: paint1,
 		});
-	}, 1000);
+	}, 100000);
 })();
 //509009
-
