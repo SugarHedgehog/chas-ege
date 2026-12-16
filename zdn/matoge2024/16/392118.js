@@ -12,19 +12,14 @@
         let arcBCD = sl(60, 300); // вписанный угол A опирается на дугу BCD
         let arcBC = sl(minArc, arcBCD - minArc);
         let arcAB = sl(minArc, 360 - arcBCD - minArc);
+        let arcCD = arcBCD - arcBC;
+        let arcDA = 360 - arcBCD - arcAB;
 
-        let phiA = sl(0, 359);
-        let phiB = phiA + arcAB;
-        let phiC = phiB + arcBC;
-        let phiD = phiB + arcBCD;
-
-        let AB = circle.chordByAngles(phiA, phiB, {
-            angleInDegrees: true
-        });
-
-        let CD = circle.chordByAngles(phiC, phiD, {
-            angleInDegrees: true
-        });
+        let points = circle.inscribedPolygonByArcs(
+            [arcAB, arcBC, arcCD, arcDA],
+            sl(0, 359),
+            {angleInDegrees: true}
+        );
 
         let angleA = arcBCD / 2;
 
@@ -33,8 +28,6 @@
             [0, 1],
             [1, 0, 1],
         ];
-
-        let points = [AB.ps, AB.pe, CD.ps, CD.pe];
 
         let paint1 = function (ctx) {
             let h = 400;
